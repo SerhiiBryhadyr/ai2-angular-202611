@@ -1,0 +1,21 @@
+<a routerLink="/list">&laquo; Back to list</a>
+
+@if (person(); as person) {
+  <div class="card">
+    <h2>{{ person.firstName }} {{ person.lastName }}</h2>
+    <dl>
+      <dt>ID</dt>
+      <dd>{{ personId() }}</dd>
+      <dt>Age</dt>
+      <dd>{{ person.age }}</dd>
+      <dt>City</dt>
+      <dd>{{ person.address.city }}</dd>
+      <dt>Street</dt>
+      <dd>{{ person.address.street }}</dd>
+      <dt>Post code</dt>
+      <dd>{{ person.address.postCode }}</dd>
+    </dl>
+  </div>
+} @else {
+  <div class="alert">Person not found!</div>
+}

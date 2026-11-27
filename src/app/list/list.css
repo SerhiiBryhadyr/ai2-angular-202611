@@ -1,0 +1,32 @@
+.people {
+  padding-left: 20px;
+}
+
+.people li {
+  margin: 8px 0;
+}
+
+.people a {
+  color: #1f3a5f;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.people a:hover {
+  text-decoration: underline;
+}
+
+.delete {
+  margin-left: 10px;
+  padding: 2px 8px;
+  color: #842029;
+  background: white;
+  border: 1px solid #842029;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.delete:hover {
+  color: white;
+  background: #842029;
+}

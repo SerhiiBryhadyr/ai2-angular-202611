@@ -1,0 +1,16 @@
+<h2>People</h2>
+
+@if (people().length > 0) {
+  <ul class="people">
+    @for (person of people(); track $index) {
+      <li>
+        <a [routerLink]="['/details', $index]">
+          {{ person.firstName }} {{ person.lastName }} ({{ $index }})
+        </a>
+        <button type="button" class="delete" (click)="delete($index)">Remove</button>
+      </li>
+    }
+  </ul>
+} @else {
+  <p>No people yet.</p>
+}
