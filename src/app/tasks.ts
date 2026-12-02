@@ -1,0 +1,34 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Task } from './task';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class Tasks {
+  private readonly baseUrl = 'http://localhost:54587/todos';
+
+  constructor(
+    private http: HttpClient,
+  ) {
+  }
+
+  public index(archived = false): Observable<Task[]> {
+    const params = new HttpParams()
+      .set('archived', archived);
+    return this.http.get<Task[]>(this.baseUrl, { params });
+  }
+
+  public post(task: Task): Observable<Task> {
+    return this.http.post<Task>(this.baseUrl, task);
+  }
+
+  public put(task: Task): Observable<Task> {
+    return this.http.put<Task>(`${this.baseUrl}/${task.id}`, task);
+  }
+
+  public delete(task: Task): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/${task.id}`);
+  }
+}

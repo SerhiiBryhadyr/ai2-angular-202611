@@ -1,0 +1,18 @@
+{
+  "todos": [
+    {
+      "id": 2,
+      "title": "Hello Again World",
+      "deadline": "2000-01-01",
+      "completed": false,
+      "archived": false
+    },
+    {
+      "title": "New Task",
+      "deadline": "2026-12-04",
+      "completed": true,
+      "archived": true,
+      "id": 4
+    }
+  ]
+}
