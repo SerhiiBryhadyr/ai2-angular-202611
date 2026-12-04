@@ -1,17 +1,23 @@
 <h2>Archived tasks</h2>
 
 @if (tasks.length) {
-  <ul class="task-list">
+  <div class="task-list">
     @for (task of tasks; track task.id) {
-      <li>
-        <span class="title">{{ task.title }}</span>
-        @if (task.deadline) {
-          <span class="deadline">{{ task.deadline | date: 'dd.MM.yyyy' }}</span>
-        }
-        <button class="delete" type="button" (click)="delete(task)">Delete</button>
-      </li>
+      <mat-card>
+        <mat-card-header>
+          @if (task.deadline) {
+            <mat-card-subtitle>{{ task.deadline | date: 'dd.MM.yyyy' }}</mat-card-subtitle>
+          }
+          <mat-card-title>{{ task.title }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-actions align="end">
+          <button matIconButton type="button" aria-label="Delete" (click)="delete(task)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-card-actions>
+      </mat-card>
     }
-  </ul>
+  </div>
 } @else {
   <p class="empty">No archived tasks.</p>
 }
